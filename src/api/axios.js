@@ -1,4 +1,5 @@
 import axios from "axios";
+import { logFrontendError } from "../utils/logger";
 
 const BASE_URL =
   (typeof __APP_BASE_URL__ !== "undefined" && __APP_BASE_URL__) ||
@@ -78,7 +79,13 @@ api.interceptors.response.use(
       const refreshToken = getStoredRefreshToken();
       if (!refreshToken) {
         clearStoredTokens();
-        return Promise.reject(error);
+        const method = originalRequest?.method?.toUpperCase() || "REQ";
+    const url = originalRequest?.url || "";
+    const status = error.response?.status || "NETWORK";
+    const msg = error.response?.data?.message || error.message || "Request failed";
+    logFrontendError("API", `${method} ${url} (${status})`, msg);
+
+    return Promise.reject(error);
       }
 
       if (isRefreshing) {
@@ -115,6 +122,12 @@ api.interceptors.response.use(
         isRefreshing = false;
       }
     }
+
+    const method = originalRequest?.method?.toUpperCase() || "REQ";
+    const url = originalRequest?.url || "";
+    const status = error.response?.status || "NETWORK";
+    const msg = error.response?.data?.message || error.message || "Request failed";
+    logFrontendError("API", `${method} ${url} (${status})`, msg);
 
     return Promise.reject(error);
   }
