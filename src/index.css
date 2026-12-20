@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #050505;
+    --bg-sidebar: #08080B;
+    --bg-header: #08080B;
+    --bg-card: #101014;
+    --bg-elevated: #15151B;
+    --accent-primary: #9147FF;
+    --accent-secondary: #A855F7;
+    --accent-soft: #C084FC;
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050505;
+    color: #F5F5F7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  .font-brand {
+    font-family: 'Silkscreen', monospace;
+  }
+}
+
+/* Minimalist dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #15151B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 71, 255, 0.45);
+}
+
+/* Hide scrollbar for horizontal chips / carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Restrained, deep violet gradient for primary CTAs & active states */
+.btn-violet-gradient {
+  background: linear-gradient(135deg, #5B21B6 0%, #6D28D9 100%);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  transition: filter 180ms ease, transform 160ms ease, box-shadow 200ms ease, border-color 180ms ease;
+}
+
+.btn-violet-gradient:hover {
+  filter: brightness(1.1);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.btn-violet-gradient:active {
+  transform: scale(0.98);
+}
+
+/* Glass surface for floating popovers & modals */
+.glass-surface {
+  background: rgba(16, 16, 20, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle shimmer for skeletons */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #101014 25%,
+    #15151B 50%,
+    #101014 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
